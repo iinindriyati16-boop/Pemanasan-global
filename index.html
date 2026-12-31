@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemanasan Global — IPA SMP Kelas IX (Fase D • Kurikulum Merdeka)</title>
+    <style>
+        /* =========================================================================
+           1. PALET WARNA ILMU IKLIM & ATMOSFER MODERN (100% Offline-Ready)
+              Slate Tua / Biru Samudra: #0f172a, #0369a1
+              Oranye / Amber Termal: #d97706, #ea580c
+              Merah Peringatan: #dc2626
+              Hijau Mitigasi / Emerald: #059669
+              Latar Terang Bersih: #f8fafc
+           ========================================================================= */
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --white: #ffffff;
+
+            --ocean-900: #0c4a6e;
+            --ocean-800: #075985;
+            --ocean-700: #0369a1;
+            --ocean-600: #0284c7;
+            --ocean-100: #e0f2fe;
+            --ocean-50: #f0f9ff;
+
+            --thermal-700: #c2410c;
+            --thermal-600: #ea580c;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --danger-700: #b91c1c;
+            --danger-600: #dc2626;
+            --danger-200: #fecaca;
+            --danger-100: #fee2e2;
+            --danger-50: #fef2f2;
+
+            --emerald-800: #065f46;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-200: #a7f3d0;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--slate-50);
+            background-image:
+                radial-gradient(circle at 8% 4%, rgba(3, 105, 161, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 92% 96%, rgba(234, 88, 12, 0.07) 0%, transparent 44%);
+            color: var(--slate-900);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI 4 TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(125deg, var(--slate-900) 0%, var(--ocean-800) 50%, var(--ocean-700) 76%, var(--thermal-600) 100%);
+            color: var(--white);
+            padding: 1.15rem 1rem 0.9rem;
+            box-shadow: 0 4px 22px rgba(15, 23, 42, 0.34);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: 1rem; margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 0.95rem; }
+
+        .brand-icon {
+            width: 58px; height: 58px; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(253, 230, 138, 0.78);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .header-title { font-size: 1.38rem; font-weight: 800; line-height: 1.22; color: var(--white); }
+        .header-subtitle { font-size: 0.88rem; color: var(--ocean-100); margin-top: 0.12rem; font-weight: 600; }
+
+        .teacher-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.42rem; }
+        .teacher-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(253, 230, 138, 0.72);
+            padding: 0.22rem 0.78rem; border-radius: 8px;
+            font-size: 0.79rem; color: #fef3c7;
+        }
+        .teacher-badge strong { color: #ffffff; font-weight: 800; }
+        .offline-badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            background: rgba(5, 150, 105, 0.48);
+            border: 1px solid rgba(167, 243, 208, 0.82);
+            padding: 0.22rem 0.72rem; border-radius: 8px;
+            font-size: 0.76rem; font-weight: 800; color: #ecfdf5;
+        }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.52);
+            padding: 0.62rem 1.15rem; border-radius: 11px;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem; transition: all 0.2s;
+        }
+        .btn-print:hover { background: var(--thermal-600); border-color: var(--thermal-600); }
+
+        .nav-tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.48rem;
+            background: rgba(15, 23, 42, 0.56); padding: 0.38rem;
+            border-radius: 14px; border: 1px solid rgba(224, 242, 254, 0.22);
+        }
+
+        .tab-btn {
+            background: transparent; border: none; color: var(--ocean-100);
+            padding: 0.66rem 0.65rem; border-radius: 10px;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 0.38rem;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+        .tab-btn.active {
+            background: var(--white); color: var(--slate-900);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+        }
+
+        /* =========================================================================
+           3. KOMPONEN UMUM, ACCORDION, PANEL & TABEL
+           ========================================================================= */
+        main { flex: 1; padding: 1.65rem 1rem 3rem; }
+        .tab-panel { display: none; animation: fadeIn 0.26s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 1.55rem; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200); margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block; font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem; border-radius: 999px; margin-bottom: 0.5rem;
+        }
+        .pill-ocean { background: var(--ocean-100); color: var(--ocean-900); border: 1px solid #7dd3fc; }
+        .pill-thermal { background: var(--amber-100); color: var(--thermal-700); border: 1px solid var(--amber-200); }
+        .pill-emerald { background: var(--emerald-100); color: var(--emerald-800); border: 1px solid var(--emerald-200); }
+        .pill-danger { background: var(--danger-100); color: var(--danger-700); border: 1px solid var(--danger-200); }
+
+        h2 { font-size: 1.32rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.4rem; }
+        h3 { font-size: 1.02rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.3rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+
+        .panel-ocean { background: var(--ocean-50); border: 1.5px solid #bae6fd; border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--ocean-900); }
+        .panel-amber { background: var(--amber-50); border: 1.5px solid var(--amber-200); border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: #78350f; }
+        .panel-emerald { background: var(--emerald-50); border: 1.5px solid var(--emerald-200); border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--emerald-800); }
+        .panel-danger { background: var(--danger-50); border: 1.5px solid var(--danger-200); border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: #7f1d1d; }
+        .panel-dark { background: var(--slate-900); color: #f8fafc; border-radius: 13px; padding: 1.05rem 1.2rem; border-left: 4px solid var(--thermal-600); }
+        .panel-dark .panel-head { font-size: 0.88rem; font-weight: 800; color: #fde68a; margin-bottom: 0.45rem; }
+
+        .panel-ocean ul, .panel-amber ul, .panel-emerald ul, .panel-danger ul { padding-left: 1.15rem; margin-top: 0.3rem; }
+        .panel-ocean li, .panel-amber li, .panel-emerald li, .panel-danger li { margin-bottom: 0.28rem; }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+        .acc-item {
+            border: 1.5px solid var(--slate-300); border-radius: 15px;
+            background: var(--slate-50); overflow: hidden; transition: all 0.2s ease;
+        }
+        .acc-item.open { border-color: var(--ocean-700); background: var(--white); box-shadow: 0 6px 18px rgba(3, 105, 161, 0.11); }
+        .acc-header {
+            width: 100%; background: transparent; border: none;
+            padding: 1.02rem 1.25rem; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; cursor: pointer; text-align: left;
+        }
+        .acc-header:hover { background: var(--ocean-50); }
+        .acc-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .acc-svg-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--slate-900), var(--ocean-700));
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .acc-tag {
+            background: var(--amber-50); border: 1px solid var(--amber-200);
+            color: var(--thermal-700); font-weight: 800; font-size: 0.74rem;
+            padding: 0.22rem 0.7rem; border-radius: 8px; white-space: nowrap;
+        }
+        .acc-body { display: none; padding: 1.2rem 1.3rem 1.35rem; border-top: 1px solid var(--slate-200); background: var(--white); }
+        .acc-item.open .acc-body { display: block; animation: fadeIn 0.25s ease; }
+
+        /* Tabel */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-300); margin-top: 0.55rem; }
+        table.sci-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--white); }
+        table.sci-table th { background: var(--slate-900); color: var(--white); text-align: left; padding: 0.65rem 0.85rem; font-weight: 800; }
+        table.sci-table td { padding: 0.58rem 0.85rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+        table.sci-table tr:nth-child(even) td { background: var(--slate-50); }
+
+        .tab-nav-footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; margin-top: 1.45rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--slate-300);
+        }
+        .btn-nav-step {
+            background: var(--ocean-50); color: var(--ocean-900);
+            border: 1.5px solid #bae6fd; padding: 0.65rem 1.15rem;
+            border-radius: 11px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+        }
+        .btn-nav-step:hover { background: var(--ocean-700); color: var(--white); }
+        .btn-nav-step.next {
+            background: linear-gradient(90deg, var(--ocean-700), var(--thermal-600));
+            color: var(--white); border: none; box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+        }
+
+        /* =========================================================================
+           4. TAB 2: LAB VIRTUAL (SIMULATOR EFEK RUMAH KACA & KLASIFIKASI 8 KASUS)
+           ========================================================================= */
+        .lab-panel {
+            background: linear-gradient(135deg, var(--ocean-50) 0%, #ffffff 54%, var(--amber-50) 100%);
+            border: 2px solid #bae6fd;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem; margin-bottom: 1.65rem;
+        }
+
+        .sim-grid { display: grid; grid-template-columns: 1fr 1.28fr; gap: 1.15rem; align-items: start; margin-top: 1rem; }
+        .ctrl-box {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 14px; padding: 1.15rem;
+        }
+        .slider-group { margin-bottom: 0.95rem; }
+        .slider-lbl {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.83rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.3rem;
+        }
+        .slider-lbl span.val {
+            background: var(--ocean-100); color: var(--ocean-900);
+            font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+            padding: 0.14rem 0.55rem; border-radius: 6px;
+        }
+        input[type="range"] { width: 100%; accent-color: var(--ocean-700); cursor: pointer; }
+
+        .svg-stage {
+            background: var(--slate-900); border-radius: 16px; padding: 0.75rem;
+            border: 1.5px solid var(--ocean-700); text-align: center;
+        }
+
+        /* Animasi panah radiasi inframerah terperangkap */
+        @keyframes pulseRay {
+            0%, 100% { stroke-dashoffset: 0; opacity: 0.85; }
+            50% { stroke-dashoffset: -16; opacity: 1; }
+        }
+        .ray-anim { stroke-dasharray: 7 5; animation: pulseRay 2.2s linear infinite; }
+
+        .metrics-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.85rem;
+        }
+        .metric-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 12px; padding: 0.7rem 0.5rem; text-align: center;
+        }
+        .metric-card .m-lbl { font-size: 0.7rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+        .metric-card .m-val { font-size: 1.15rem; font-weight: 900; font-family: var(--font-mono); color: var(--slate-900); margin-top: 0.12rem; }
+
+        .status-box {
+            margin-top: 0.9rem; padding: 0.85rem 1.05rem; border-radius: 12px;
+            font-size: 0.85rem; font-weight: 600; border: 1.5px solid var(--slate-300);
+            background: var(--white);
+        }
+
+        /* Simulator 2: Tantangan Klasifikasi 8 Kasus */
+        .challenge-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; background: var(--white); border: 1.5px solid var(--amber-200);
+            border-radius: 12px; padding: 0.85rem 1.1rem; margin: 0.9rem 0 1rem;
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
+        .case-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 14px; padding: 1rem 1.1rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+        }
+        .case-card.ok { border-color: var(--emerald-600); background: var(--emerald-50); }
+        .case-card.bad { border-color: var(--danger-600); background: var(--danger-50); }
+
+        .cls-btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+        .cls-btn {
+            background: var(--slate-50); border: 1.5px solid var(--slate-300);
+            color: var(--slate-900); padding: 0.5rem 0.4rem; border-radius: 9px;
+            font-size: 0.76rem; font-weight: 800; cursor: pointer; transition: all 0.15s; text-align: center;
+        }
+        .cls-btn:hover:not(:disabled) { background: var(--ocean-50); border-color: var(--ocean-700); }
+        .cls-btn.picked-ok { background: var(--emerald-600); border-color: var(--emerald-600); color: var(--white); }
+        .cls-btn.picked-bad { background: var(--danger-600); border-color: var(--danger-600); color: var(--white); }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN (5 HOTS)
+           ========================================================================= */
+        .ex-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 16px; padding: 1.35rem; margin-bottom: 1.2rem;
+        }
+        .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .ex-num { background: var(--slate-900); color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 8px; }
+        .ex-topic { background: var(--ocean-50); color: var(--ocean-800); border: 1px solid #bae6fd; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 8px; }
+        .ex-q-text { font-size: 0.94rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.9rem; white-space: pre-line; }
+
+        .btn-sol {
+            background: var(--ocean-700); color: var(--white); border: none;
+            padding: 0.54rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-sol:hover { background: var(--thermal-600); }
+
+        .ex-sol-box {
+            display: none; margin-top: 0.95rem;
+            background: var(--emerald-50); border-left: 4px solid var(--emerald-600);
+            border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 0.87rem;
+        }
+        .ex-sol-box.open { display: block; animation: fadeIn 0.26s ease; }
+        .sol-step { padding-bottom: 0.5rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--emerald-200); white-space: pre-line; }
+        .sol-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sol-lbl { font-weight: 800; color: var(--emerald-800); margin-right: 0.35rem; }
+        .final-ans-pill {
+            display: inline-block; background: var(--white); border: 1.5px solid var(--emerald-700);
+            color: var(--emerald-800); padding: 0.3rem 0.75rem; border-radius: 8px; font-weight: 800; margin-top: 0.25rem;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR PILIHAN GANDA A–D)
+           ========================================================================= */
+        .student-bar {
+            display: grid; grid-template-columns: 1.4fr 1fr 0.75fr auto;
+            gap: 0.85rem; align-items: end;
+            background: var(--ocean-50); border: 1px solid #bae6fd;
+            padding: 1rem; border-radius: 14px; margin-bottom: 1rem;
+        }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ocean-900); margin-bottom: 0.3rem; }
+        .field-group input, .field-group select {
+            width: 100%; padding: 0.55rem 0.82rem; border-radius: 9px;
+            border: 1px solid #7dd3fc; font-size: 0.9rem; background: var(--white); color: var(--slate-900);
+        }
+        .progress-badge {
+            background: var(--white); border: 1.5px solid var(--ocean-700);
+            padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+            color: var(--ocean-900); text-align: center; white-space: nowrap;
+        }
+
+        .q-jump-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem;
+            margin-bottom: 1.2rem; padding: 0.8rem; background: var(--slate-100);
+            border-radius: 12px; border: 1px solid var(--slate-200); align-items: center;
+        }
+        .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .q-dot {
+            width: 34px; height: 32px; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); background: var(--white);
+            color: var(--slate-700); font-weight: 800; font-size: 0.78rem; cursor: pointer;
+        }
+        .q-dot.answered { background: var(--ocean-100); border-color: var(--ocean-700); color: var(--ocean-900); }
+        .q-dot.ok { background: var(--emerald-600); border-color: var(--emerald-600); color: var(--white); }
+        .q-dot.bad { background: var(--danger-600); border-color: var(--danger-600); color: var(--white); }
+
+        .btn-shuffle {
+            background: var(--amber-50); border: 1.5px solid var(--amber-200);
+            color: var(--thermal-700); padding: 0.45rem 0.85rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-shuffle:hover { background: var(--thermal-600); color: var(--white); }
+
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 16px; padding: 1.3rem; margin-bottom: 1.1rem; scroll-margin-top: 150px;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+        .quiz-num-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; color: var(--ocean-900); }
+        .quiz-num-label span {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--ocean-50); border: 1px solid #bae6fd;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .quiz-q { font-weight: 700; font-size: 0.93rem; color: var(--slate-900); margin-bottom: 0.8rem; white-space: pre-line; }
+        .quiz-svg-wrap { background: var(--slate-900); border-radius: 12px; padding: 0.65rem; margin-bottom: 0.85rem; text-align: center; }
+
+        .opts-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn {
+            width: 100%; text-align: left; background: var(--slate-50);
+            border: 1.5px solid var(--slate-300); border-radius: 11px;
+            padding: 0.66rem 0.92rem; font-size: 0.87rem; color: var(--slate-700);
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--ocean-50); border-color: var(--ocean-700); }
+        .opt-btn.selected { background: var(--ocean-50); border-color: var(--ocean-700); color: var(--slate-900); font-weight: 700; }
+        .opt-btn.correct { background: var(--emerald-50); border-color: var(--emerald-600); color: var(--emerald-800); font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-50); border-color: var(--danger-600); color: var(--danger-700); font-weight: 700; }
+
+        .opt-left { display: flex; align-items: center; gap: 0.6rem; }
+        .opt-letter {
+            width: 26px; height: 26px; border-radius: 7px;
+            background: var(--white); border: 1px solid #94a3b8;
+            font-size: 0.78rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: var(--ocean-700); color: #fef3c7; border-color: var(--ocean-700); }
+        .opt-btn.correct .opt-letter { background: var(--emerald-600); color: var(--white); border-color: var(--emerald-600); }
+        .opt-btn.wrong .opt-letter { background: var(--danger-600); color: var(--white); border-color: var(--danger-600); }
+
+        .quiz-exp {
+            margin-top: 0.85rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.84rem;
+            background: var(--amber-50); border: 1px solid var(--amber-200); color: #78350f;
+        }
+        .quiz-exp.is-ok { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-800); }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(125deg, var(--slate-900) 0%, var(--ocean-800) 56%, var(--thermal-600) 100%);
+            color: var(--white); border-radius: 18px; padding: 1.7rem; margin-bottom: 1.4rem; box-shadow: var(--shadow-md);
+        }
+        .result-banner.show { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; animation: fadeIn 0.35s ease; }
+        .score-card { background: var(--white); color: var(--slate-900); padding: 1rem 1.75rem; border-radius: 16px; text-align: center; }
+        .score-card .big-score { font-size: 2.7rem; font-weight: 900; line-height: 1.1; display: block; font-family: var(--font-mono); color: var(--ocean-700); }
+
+        .quiz-footer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--ocean-700), var(--emerald-600));
+            color: var(--white); border: none; padding: 0.85rem 1.45rem;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-reset-eval {
+            background: var(--slate-200); color: var(--slate-900); border: none;
+            padding: 0.85rem 1.2rem; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+        }
+
+        /* Modal Konfirmasi Kustom (NO alert()/confirm()) */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+            z-index: 999; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+        .modal-box {
+            background: var(--white); border-radius: 16px; max-width: 440px; width: 100%;
+            padding: 1.45rem; box-shadow: var(--shadow-md); border: 2px solid var(--ocean-700);
+        }
+        .modal-box h3 { color: var(--slate-900); margin-bottom: 0.45rem; font-size: 1.08rem; }
+        .modal-box p { font-size: 0.9rem; color: var(--slate-700); margin-bottom: 1.1rem; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 0.55rem; }
+
+        footer {
+            background: var(--white); border-top: 1px solid var(--slate-200);
+            padding: 1.2rem 1rem; text-align: center; font-size: 0.82rem; color: var(--slate-500);
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .sim-grid, .case-grid { grid-template-columns: 1fr; }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+            .metrics-strip { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-panel, .q-jump-bar, .tab-nav-footer, footer, .modal-backdrop { display: none !important; }
+            .tab-panel, .acc-body, .ex-sol-box { display: block !important; }
+            body { background: #ffffff !important; }
+            .card, .quiz-card, .ex-card, .acc-item { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <!-- Ikon SVG Termometer & Bola Dunia -->
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" stroke="#bae6fd"></circle>
+                            <path d="M3.6 9h16.8M3.6 15h16.8" stroke="#7dd3fc" stroke-width="1.5"></path>
+                            <path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="#fde047" stroke-width="1.5"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="header-title">Pemanasan Global</h1>
+                        <p class="header-subtitle">IPA SMP Kelas IX &bull; Fase D &bull; Kurikulum Merdeka</p>
+                        <div class="teacher-row">
+                            <div class="teacher-badge">
+                                <span>Disusun oleh: <strong>Ibu Iin Indriyati &bull; Guru IPA SMP</strong></span>
+                            </div>
+                            <div class="offline-badge">✓ 100% Offline-Ready</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Cetak / PDF
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">🌡️ 1. Materi &amp; Konsep Inti</button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">🔬 2. Lab Virtual</button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">💡 3. Contoh Soal &amp; Pembahasan</button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">🏆 4. Latihan Soal (15 Butir)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TAB 1: MATERI & KONSEP INTI -->
+        <section id="panel-1" class="tab-panel active">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                        <span class="pill pill-ocean">Ilmu Iklim &amp; Atmosfer &bull; Kelas IX</span>
+                        <h2>Lima Konsep Inti Pemanasan Global</h2>
+                        <p style="font-size:0.9rem; color:var(--slate-500);">Klik setiap kartu accordion untuk mempelajari mekanisme efek rumah kaca, gas rumah kaca (GRK), penyebab, dampak berantai di Indonesia, hingga mitigasi dan adaptasi.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-acc" onclick="toggleAllAcc()">Buka Semua Kartu Materi</button>
+                </div>
+
+                <div class="accordion-list" id="accordion-container"></div>
+
+                <div class="tab-nav-footer">
+                    <span style="font-size:0.82rem; color:var(--slate-500);">Lanjutkan ke Lab Virtual untuk mencoba simulasi suhu Bumi!</span>
+                    <button class="btn-nav-step next" onclick="switchTab(2)">Lanjut &rarr; Lab Virtual</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LAB VIRTUAL -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULATOR 1: EFEK RUMAH KACA & SUHU BUMI -->
+            <div class="lab-panel">
+                <span class="pill pill-thermal">Simulator 1 &bull; Efek Rumah Kaca &amp; Suhu Bumi</span>
+                <h2>Simulator Efek Rumah Kaca &amp; Suhu Bumi</h2>
+                <p style="font-size:0.86rem; color:var(--slate-500);">Geser slider kadar CO<sub>2</sub>, luas tutupan hutan, dan porsi energi terbarukan untuk melihat perubahan ketebalan atmosfer, radiasi inframerah yang terperangkap, anomali suhu, dan kenaikan muka air laut.</p>
+
+                <div class="sim-grid">
+                    <div class="ctrl-box">
+                        <h3 style="color:var(--ocean-900); margin-bottom:0.8rem;">Kontrol Parameter Atmosfer &amp; Energi</h3>
+                        <div class="slider-group">
+                            <div class="slider-lbl"><span>Kadar CO<sub>2</sub> Atmosfer (ppm)</span><span class="val" id="val-co2">415 ppm</span></div>
+                            <input type="range" id="sl-co2" min="280" max="600" value="415" oninput="updateClimateSim()">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-lbl"><span>Luas Tutupan Hutan (%)</span><span class="val" id="val-forest">55%</span></div>
+                            <input type="range" id="sl-forest" min="10" max="100" value="55" oninput="updateClimateSim()">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-lbl"><span>Porsi Energi Terbarukan (%)</span><span class="val" id="val-renew">25%</span></div>
+                            <input type="range" id="sl-renew" min="0" max="100" value="25" oninput="updateClimateSim()">
+                        </div>
+                        <button class="btn-reset-eval" style="width:100%; padding:0.55rem; margin-top:0.3rem;" onclick="resetClimateSim()">🔄 Reset ke Kondisi Awal</button>
+
+                        <div class="status-box" id="climate-status-box"></div>
+                    </div>
+
+                    <div>
+                        <div class="svg-stage">
+                            <svg id="climate-svg" viewBox="0 0 480 250" width="100%" height="240"></svg>
+                        </div>
+                        <div class="metrics-strip">
+                            <div class="metric-card"><div class="m-lbl">Anomali Suhu</div><div class="m-val" id="m-temp">+1.1°C</div></div>
+                            <div class="metric-card"><div class="m-lbl">Naik Muka Laut</div><div class="m-val" id="m-sea">+24 cm</div></div>
+                            <div class="metric-card"><div class="m-lbl">Status Iklim</div><div class="m-val" id="m-climstat" style="font-size:0.95rem;">Waspada</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR 2: TANTANGAN KLASIFIKASI 8 KASUS NYATA -->
+            <div class="lab-panel" style="background:linear-gradient(135deg,var(--emerald-50) 0%,#ffffff 55%,var(--ocean-50) 100%); border-color:var(--emerald-200);">
+                <span class="pill pill-emerald">Simulator 2 &bull; Tantangan Klasifikasi 8 Kasus Nyata</span>
+                <h2>Mitigasi vs Adaptasi: Klasifikasikan 8 Tindakan Iklim!</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500);">Tentukan apakah setiap tindakan termasuk <strong>Mitigasi</strong> (mengurangi emisi GRK) atau <strong>Adaptasi</strong> (menyesuaikan diri terhadap dampak perubahan iklim).</p>
+
+                <div class="challenge-header">
+                    <div style="font-size:0.88rem; font-weight:800; color:var(--slate-900);">
+                        Skor Live: <span class="mono" style="font-size:1.05rem; color:var(--emerald-700);" id="cls-score-lbl">0 / 8 benar</span>
+                        <span style="font-weight:600; color:var(--slate-500); margin-left:0.5rem;" id="cls-done-lbl">(Terjawab: 0 dari 8)</span>
+                    </div>
+                    <button class="btn-reset-eval" style="padding:0.42rem 0.9rem; font-size:0.8rem;" onclick="resetClsGame()">🔄 Ulangi Tantangan</button>
+                </div>
+
+                <div class="case-grid" id="cls-game-grid"></div>
+            </div>
+
+            <div class="tab-nav-footer">
+                <button class="btn-nav-step" onclick="switchTab(1)">&larr; Kembali ke Materi</button>
+                <button class="btn-nav-step next" onclick="switchTab(3)">Lanjut &rarr; Contoh Soal &amp; Pembahasan</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN (5 HOTS) -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;">
+                    <div>
+                        <span class="pill pill-thermal">Analisis Ilmiah &amp; Konteks Indonesia</span>
+                        <h2>Contoh Soal &amp; Pembahasan (5 Soal Uraian / HOTS)</h2>
+                        <p style="font-size:0.88rem; color:var(--slate-500);">Klik <strong>"Tampilkan Pembahasan"</strong> untuk membaca langkah analisis terstruktur: <em>Identifikasi Masalah, Konsep Kunci, Langkah Analisis, dan Kesimpulan Jawaban</em>.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container"></div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(2)">&larr; Kembali ke Lab Virtual</button>
+                    <button class="btn-nav-step next" onclick="switchTab(4)">Lanjut &rarr; Latihan Soal (15 Butir)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LATIHAN SOAL (15 BUTIR PILIHAN GANDA A–D) -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-emerald">Evaluasi Mandiri IPA Kelas IX &bull; 15 Butir Pilihan Ganda (A&ndash;D)</span>
+                <h2>Latihan Soal Evaluasi &mdash; Pemanasan Global</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500); margin-bottom:1rem;">Lengkapi identitas siswa, kerjakan seluruh 15 soal pilihan ganda (A&ndash;D), lalu tekan <strong>"Selesai &amp; Nilai"</strong>.</p>
+
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <select id="siswa-kelas">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="IX-A">IX-A</option><option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option><option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option><option value="IX-F">IX-F</option>
+                            <option value="IX-G">IX-G</option><option value="IX-H">IX-H</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-absen">Nomor Absen:</label>
+                        <input type="text" id="siswa-absen" placeholder="Contoh: 12">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl" class="mono">0 / 15</span>
+                    </div>
+                </div>
+
+                <div class="q-jump-bar" id="q-jump-bar"></div>
+
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span style="display:inline-block; background:rgba(234,88,12,0.42); border:1px solid rgba(253,230,138,0.65); padding:0.14rem 0.68rem; border-radius:999px; font-size:0.72rem; font-weight:800; color:#fef3c7;">Rekap Evaluasi &bull; Ibu Iin Indriyati</span>
+                        <h2 style="color:#ffffff; margin-top:0.35rem;" id="result-predikat">Predikat: Sangat Baik</h2>
+                        <p style="font-size:0.9rem; color:#e0f2fe;" id="result-student">Siswa: -</p>
+                        <p style="font-size:0.86rem; color:#fde68a; margin-top:0.3rem;" id="result-stats">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">0</span>
+                        <span style="font-size:0.75rem; font-weight:700; color:#475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <div id="quiz-list-container"></div>
+
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="window.print()">🖨️ Cetak Laporan</button>
+                    <button class="btn-reset-eval" onclick="attemptResetQuiz()">🔄 Reset Kuis</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="attemptGradeQuiz()">✅ Selesai &amp; Nilai</button>
+                </div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(3)">&larr; Kembali ke Contoh Soal</button>
+                    <button class="btn-nav-step next" onclick="switchTab(1)">🏠 Kembali ke Tab 1: Materi</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL KONFIRMASI KUSTOM (NO alert()/confirm()) -->
+    <div class="modal-backdrop" id="confirm-modal">
+        <div class="modal-box">
+            <h3 id="modal-title">Konfirmasi</h3>
+            <p id="modal-msg"></p>
+            <div class="modal-actions">
+                <button class="btn-reset-eval" style="padding:0.5rem 0.95rem; font-size:0.82rem;" onclick="closeModal()">Kembali</button>
+                <button class="btn-sol" id="modal-confirm-btn" onclick="executeModalAction()">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Pemanasan Global &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</strong> &bull; Disusun oleh: <strong>Ibu Iin Indriyati &bull; Guru IPA SMP</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. NAVIGASI TAB & MODAL KONFIRMASI KUSTOM
+           ========================================================================= */
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let pendingModalAction = null;
+        function openModal(title, msg, actionFn, confirmLabel = "Ya, Lanjutkan") {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-msg').textContent = msg;
+            const btn = document.getElementById('modal-confirm-btn');
+            if (actionFn) {
+                btn.style.display = 'inline-block';
+                btn.textContent = confirmLabel;
+                pendingModalAction = actionFn;
+            } else {
+                btn.style.display = 'none';
+                pendingModalAction = null;
+            }
+            document.getElementById('confirm-modal').classList.add('show');
+        }
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.remove('show');
+            pendingModalAction = null;
+        }
+        function executeModalAction() {
+            const fn = pendingModalAction;
+            closeModal();
+            if (typeof fn === 'function') fn();
+        }
+
+        /* =========================================================================
+           2. TAB 1 - 5 KARTU ACCORDION MATERI + ILUSTRASI SVG INLINE
+           ========================================================================= */
+        const accordionTopics = [
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+                title: "1. Efek Rumah Kaca vs Pemanasan Global",
+                subtitle: "Alur radiasi matahari masuk, pantulan ke luar angkasa, dan inframerah yang terperangkap",
+                tag: "Konsep Dasar",
+                html: `
+                    <div class="grid-2">
+                        <div class="panel-ocean">
+                            <strong>Perbedaan Utama:</strong>
+                            <ul>
+                                <li><strong>Efek Rumah Kaca (Alami):</strong> proses alami atmosfer memerangkap sebagian panas matahari sehingga suhu rata-rata Bumi tetap hangat (~15°C) dan layak dihuni.</li>
+                                <li><strong>Pemanasan Global (Global Warming):</strong> peningkatan suhu rata-rata permukaan Bumi akibat <em>efek rumah kaca yang berlebihan</em> karena konsentrasi Gas Rumah Kaca (GRK) terus naik.</li>
+                            </ul>
+                        </div>
+                        <div class="panel-dark">
+                            <div class="panel-head">Diagram SVG: Mekanisme Efek Rumah Kaca</div>
+                            <svg viewBox="0 0 320 155" width="100%" height="145">
+                                <!-- Matahari -->
+                                <circle cx="38" cy="34" r="18" fill="#facc15"/>
+                                <text x="38" y="64" text-anchor="middle" fill="#fde68a" font-size="7.5" font-weight="bold">Matahari</text>
+                                <!-- Lapisan Atmosfer / GRK -->
+                                <path d="M 10 92 Q 160 44 310 92" fill="none" stroke="#ea580c" stroke-width="14" stroke-opacity="0.35"/>
+                                <path d="M 10 92 Q 160 44 310 92" fill="none" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="5 4"/>
+                                <text x="230" y="60" fill="#fdba74" font-size="7.5" font-weight="bold">Lapisan Gas Rumah Kaca</text>
+                                <!-- Permukaan Bumi -->
+                                <path d="M 0 132 Q 160 112 320 132 L 320 155 L 0 155 Z" fill="#0369a1"/>
+                                <text x="160" y="146" text-anchor="middle" fill="#e0f2fe" font-size="8.5" font-weight="bold">Permukaan Bumi</text>
+                                <!-- Panah Radiasi Masuk -->
+                                <line x1="56" y1="42" x2="128" y2="122" stroke="#fde047" stroke-width="2.5"/>
+                                <polygon points="128,122 120,118 125,113" fill="#fde047"/>
+                                <text x="80" y="96" fill="#fef08a" font-size="6.8">Sinar masuk</text>
+                                <!-- Panah Keluar -->
+                                <line x1="150" y1="120" x2="195" y2="28" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <text x="180" y="24" fill="#bae6fd" font-size="6.8">Lolos ke angkasa</text>
+                                <!-- Panah Inframerah Terperangkap -->
+                                <path d="M 172 118 L 208 82 L 244 118" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                                <polygon points="244,118 236,115 241,110" fill="#ef4444"/>
+                                <text x="262" y="106" fill="#fca5a5" font-size="6.8" font-weight="bold">Inframerah</text>
+                                <text x="262" y="114" fill="#fca5a5" font-size="6.8" font-weight="bold">terperangkap</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+                title: "2. Gas-Gas Rumah Kaca (GRK) Utama",
+                subtitle: "Karakteristik CO2, CH4, N2O, CFC/HFC, dan uap air (H2O) beserta sumbernya",
+                tag: "Tabel GRK",
+                html: `
+                    <div class="table-wrap">
+                        <table class="sci-table">
+                            <thead>
+                                <tr>
+                                    <th>Gas Rumah Kaca</th>
+                                    <th>Rumus</th>
+                                    <th>Sumber Utama</th>
+                                    <th>Potensi Pemanasan &amp; Karakter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Karbon Dioksida</strong></td><td class="mono">CO<sub>2</sub></td><td>Pembakaran fosil (batu bara, BBM, gas), deforestasi, industri semen</td><td>Penyumbang terbesar secara volume; bertahan ratusan tahun di atmosfer</td></tr>
+                                <tr><td><strong>Metana</strong></td><td class="mono">CH<sub>4</sub></td><td>Peternakan sapi/kambing, lahan sawah tergenang, pembusukan sampah TPA</td><td>~25–28× lebih kuat dari CO<sub>2</sub> dalam memerangkap panas (skala 100 tahun)</td></tr>
+                                <tr><td><strong>Dinitrogen Oksida</strong></td><td class="mono">N<sub>2</sub>O</td><td>Pupuk nitrogen berlebih di pertanian, pembakaran biomassa</td><td>~265–300× lebih kuat dari CO<sub>2</sub></td></tr>
+                                <tr><td><strong>CFC / HFC</strong></td><td class="mono">CFC/HFC</td><td>Pendingin AC, kulkas, aerosol, industri busa</td><td>Ribuan kali lebih kuat dari CO<sub>2</sub>; CFC juga merusak lapisan ozon (O<sub>3</sub>)</td></tr>
+                                <tr><td><strong>Uap Air</strong></td><td class="mono">H<sub>2</sub>O</td><td>Penguapan alami laut, sungai, dan transpirasi tumbuhan</td><td>Alami; meningkat saat suhu Bumi naik (umpan balik positif)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fdba74" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
+                title: "3. Penyebab Pemanasan Global",
+                subtitle: "Aktivitas manusia (antropogenik) dibandingkan faktor alami Bumi",
+                tag: "Penyebab",
+                html: `
+                    <div class="grid-2">
+                        <div class="panel-amber">
+                            <strong>Faktor Aktivitas Manusia (Antropogenik):</strong>
+                            <ul>
+                                <li><strong>Pembakaran Bahan Bakar Fosil:</strong> kendaraan bermotor, PLTU batu bara, dan pabrik.</li>
+                                <li><strong>Deforestasi &amp; Alih Fungsi Lahan:</strong> penebangan hutan mengurangi penyerap CO<sub>2</sub> alami.</li>
+                                <li><strong>Peternakan &amp; Pertanian:</strong> gas metana (CH<sub>4</sub>) dan penggunaan pupuk nitrogen (N<sub>2</sub>O).</li>
+                                <li><strong>Limbah TPA:</strong> penumpukan sampah organik menghasilkan metana.</li>
+                                <li><strong>Industri Pendingin:</strong> kebocoran gas CFC/HFC dari AC dan kulkas.</li>
+                            </ul>
+                        </div>
+                        <div class="panel-ocean">
+                            <strong>Faktor Alami (Kontribusi Kecil saat ini):</strong>
+                            <ul>
+                                <li><strong>Letusan Gunung Berapi:</strong> melepaskan CO<sub>2</sub> dan abu vulkanik sementara.</li>
+                                <li><strong>Variasi Aktivitas Matahari:</strong> siklus bintik matahari memengaruhi radiasi sedikit.</li>
+                                <li><strong>Perubahan Orbit Bumi:</strong> siklus Milankovitch yang berlangsung sangat lambat (puluhan ribu tahun).</li>
+                            </ul>
+                            <p style="margin-top:0.5rem;"><em>Kesimpulan Ilmiah:</em> Laju pemanasan cepat sejak Revolusi Industri terutama disebabkan oleh <strong>aktivitas manusia</strong>.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>`,
+                title: "4. Dampak Pemanasan Global bagi Bumi dan Indonesia",
+                subtitle: "Es kutub mencair, banjir rob, pemutihan karang, El Niño/La Niña, gagal panen & kesehatan",
+                tag: "Dampak",
+                html: `
+                    <div class="panel-danger" style="margin-bottom:0.85rem;">
+                        <strong>Dampak Nyata di Indonesia &amp; Global:</strong> mencairnya es kutub, kenaikan muka air laut (<strong>banjir rob</strong> di pesisir Pantura/Jakarta/Semarang), pemutihan terumbu karang (<em>coral bleaching</em>), perubahan pola hujan ekstrem (<strong>El Niño &amp; La Niña</strong>), gagal panen, serta meningkatnya penyakit seperti DBD dan heatstroke.
+                    </div>
+                    <div class="panel-dark">
+                        <div class="panel-head">Diagram SVG: Dampak Berantai Pemanasan Global</div>
+                        <svg viewBox="0 0 520 82" width="100%" height="78">
+                            <rect x="4" y="18" width="96" height="44" rx="8" fill="#ea580c"/>
+                            <text x="52" y="38" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="bold">Emisi GRK</text>
+                            <text x="52" y="50" text-anchor="middle" fill="#ffedd5" font-size="7.5">Meningkat</text>
+                            <text x="110" y="45" text-anchor="middle" fill="#fde047" font-size="14">&rarr;</text>
+                            <rect x="120" y="18" width="96" height="44" rx="8" fill="#dc2626"/>
+                            <text x="168" y="38" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="bold">Suhu Bumi</text>
+                            <text x="168" y="50" text-anchor="middle" fill="#fee2e2" font-size="7.5">Naik Drastis</text>
+                            <text x="226" y="45" text-anchor="middle" fill="#fde047" font-size="14">&rarr;</text>
+                            <rect x="236" y="18" width="110" height="44" rx="8" fill="#0369a1"/>
+                            <text x="291" y="38" text-anchor="middle" fill="#fff" font-size="8.2" font-weight="bold">Es Cair &amp; Iklim</text>
+                            <text x="291" y="50" text-anchor="middle" fill="#e0f2fe" font-size="7.2">Ekstrem (El Niño)</text>
+                            <text x="356" y="45" text-anchor="middle" fill="#fde047" font-size="14">&rarr;</text>
+                            <rect x="366" y="18" width="148" height="44" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
+                            <text x="440" y="37" text-anchor="middle" fill="#fecaca" font-size="8" font-weight="bold">Banjir Rob, Gagal Panen,</text>
+                            <text x="440" y="49" text-anchor="middle" fill="#fff" font-size="7.3">Pemutihan Karang &amp; Penyakit</text>
+                        </svg>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+                title: "5. Upaya Penanggulangan: Mitigasi, Adaptasi & Kesepakatan Internasional",
+                subtitle: "Perbedaan mitigasi vs adaptasi, 3R, energi terbarukan, Protokol Kyoto & Persetujuan Paris",
+                tag: "Solusi",
+                html: `
+                    <div class="table-wrap" style="margin-bottom:0.85rem;">
+                        <table class="sci-table">
+                            <thead><tr><th>Aspek</th><th>Mitigasi (Pencegahan Akar Masalah)</th><th>Adaptasi (Penyesuaian Dampak)</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Tujuan</strong></td><td>Mengurangi emisi GRK atau menambah penyerap karbon</td><td>Mengurangi risiko/kerugian akibat dampak perubahan iklim</td></tr>
+                                <tr><td><strong>Contoh Aksi</strong></td><td>Energi terbarukan (PLTS/PLTB), reboisasi, 3R, transportasi umum, efisiensi energi</td><td>Tanggul laut &amp; rumah panggung di pesisir, bibit padi tahan kekeringan, sumur resapan</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="panel-emerald">
+                        <strong>Kesepakatan Internasional:</strong>
+                        <ul>
+                            <li><strong>Protokol Kyoto (1997):</strong> perjanjian awal yang mewajibkan negara maju menurunkan emisi GRK.</li>
+                            <li><strong>Persetujuan Paris / Paris Agreement (2015):</strong> komitmen global seluruh negara untuk menahan kenaikan suhu rata-rata Bumi jauh di bawah <strong>2°C</strong> (diupayakan <strong>1,5°C</strong>) dibandingkan masa pra-industri.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        function renderAccordion() {
+            document.getElementById('accordion-container').innerHTML = accordionTopics.map((item, idx) => `
+                <div class="acc-item ${idx === 0 ? 'open' : ''}" id="acc-item-${idx}">
+                    <button class="acc-header" onclick="toggleAccItem(${idx})">
+                        <div class="acc-title-wrap">
+                            <span class="acc-svg-box">${item.svgIcon}</span>
+                            <div>
+                                <h3 style="margin-bottom:0.1rem;">${item.title}</h3>
+                                <span style="font-size:0.81rem; color:var(--slate-500);">${item.subtitle}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.65rem;">
+                            <span class="acc-tag">${item.tag}</span>
+                            <span id="acc-arrow-${idx}" style="font-weight:800; color:var(--ocean-900);">${idx === 0 ? '▲' : '▼'}</span>
+                        </div>
+                    </button>
+                    <div class="acc-body">${item.html}</div>
+                </div>
+            `).join('');
+        }
+        function toggleAccItem(idx) {
+            const item = document.getElementById(`acc-item-${idx}`);
+            const arrow = document.getElementById(`acc-arrow-${idx}`);
+            item.classList.toggle('open');
+            arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+        }
+        let allAccOpen = false;
+        function toggleAllAcc() {
+            allAccOpen = !allAccOpen;
+            document.getElementById('btn-toggle-all-acc').textContent = allAccOpen ? 'Tutup Semua Kartu Materi' : 'Buka Semua Kartu Materi';
+            accordionTopics.forEach((_, idx) => {
+                document.getElementById(`acc-item-${idx}`).classList.toggle('open', allAccOpen);
+                document.getElementById(`acc-arrow-${idx}`).textContent = allAccOpen ? '▲' : '▼';
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 2 - SIMULATOR 1: EFEK RUMAH KACA & SUHU BUMI
+           ========================================================================= */
+        function resetClimateSim() {
+            document.getElementById('sl-co2').value = 415;
+            document.getElementById('sl-forest').value = 55;
+            document.getElementById('sl-renew').value = 25;
+            updateClimateSim();
+        }
+
+        function updateClimateSim() {
+            const co2 = parseInt(document.getElementById('sl-co2').value);
+            const forest = parseInt(document.getElementById('sl-forest').value);
+            const renew = parseInt(document.getElementById('sl-renew').value);
+
+            document.getElementById('val-co2').textContent = `${co2} ppm`;
+            document.getElementById('val-forest').textContent = `${forest}%`;
+            document.getElementById('val-renew').textContent = `${renew}%`;
+
+            // Model edukatif anomali suhu (+0.0°C hingga +3.5°C)
+            const co2Factor = (co2 - 280) / 320; // 0..1
+            const forestMit = (forest - 10) / 90; // 0..1
+            const renewMit = renew / 100; // 0..1
+            let anomaly = 0.1 + co2Factor * 3.1 - forestMit * 0.55 - renewMit * 0.45;
+            anomaly = Math.max(0.0, Math.min(3.5, anomaly));
+            const tempStr = `+${anomaly.toFixed(1)}°C`;
+
+            // Estimasi kenaikan muka air laut (cm)
+            const seaRise = Math.round(anomaly * 22);
+
+            let status = 'Aman', sColor = '#059669', sBg = '#ecfdf5', sText = '#065f46';
+            let desc = 'Kondisi iklim relatif stabil. Pertahankan hutan dan tingkatkan pemakaian energi terbarukan.';
+            if (anomaly >= 2.0) {
+                status = 'Kritis'; sColor = '#dc2626'; sBg = '#fef2f2'; sText = '#7f1d1d';
+                desc = 'Peringatan Kritis! Lapisan GRK sangat tebal, es kutub mencair cepat, dan risiko banjir rob serta cuaca ekstrem meningkat tajam.';
+            } else if (anomaly >= 1.2) {
+                status = 'Waspada'; sColor = '#d97706'; sBg = '#fffbeb'; sText = '#78350f';
+                desc = 'Status Waspada! Mendekati ambang batas Persetujuan Paris (1,5°C). Segera kurangi emisi fosil dan perluas reboisasi.';
+            }
+
+            document.getElementById('m-temp').textContent = tempStr;
+            document.getElementById('m-temp').style.color = sColor;
+            document.getElementById('m-sea').textContent = `+${seaRise} cm`;
+            document.getElementById('m-climstat').textContent = status;
+            document.getElementById('m-climstat').style.color = sColor;
+
+            const box = document.getElementById('climate-status-box');
+            box.style.background = sBg; box.style.borderColor = sColor; box.style.color = sText;
+            box.innerHTML = `<strong>Status Iklim: ${status} (${tempStr})</strong><br>${desc}`;
+
+            // Visual SVG Dinamis Bumi + Atmosfer + Termometer
+            const atmoWidth = 6 + (anomaly / 3.5) * 24;
+            const atmoOpacity = 0.22 + (anomaly / 3.5) * 0.55;
+            const thermoHeight = 20 + (anomaly / 3.5) * 100;
+            const seaY = 212 - (seaRise / 77) * 24;
+
+            document.getElementById('climate-svg').innerHTML = `
+                <!-- Luar Angkasa & Matahari -->
+                <circle cx="52" cy="46" r="24" fill="#facc15"/>
+                <text x="52" y="84" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold">Matahari</text>
+
+                <!-- Lapisan Atmosfer (Menebal / Menipis) -->
+                <circle cx="215" cy="245" r="165" fill="none" stroke="${sColor}" stroke-width="${atmoWidth}" stroke-opacity="${atmoOpacity}"/>
+                <text x="215" y="64" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="bold">Lapisan Gas Rumah Kaca (${co2} ppm)</text>
+
+                <!-- Bola Bumi & Air Laut -->
+                <circle cx="215" cy="245" r="142" fill="#0369a1"/>
+                <rect x="70" y="${seaY}" width="290" height="45" fill="#0284c7" opacity="0.9"/>
+                <text x="215" y="232" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="bold">Permukaan Bumi &bull; Laut +${seaRise} cm</text>
+
+                <!-- Panah Radiasi Matahari Masuk -->
+                <line x1="74" y1="58" x2="155" y2="178" stroke="#fde047" stroke-width="3" class="ray-anim"/>
+                <!-- Panah Inframerah Terperangkap -->
+                <path d="M 185 182 L 220 105 L 258 182" fill="none" stroke="#ef4444" stroke-width="3" class="ray-anim"/>
+                <path d="M 248 182 L 278 122 L 306 182" fill="none" stroke="#f97316" stroke-width="2.5" class="ray-anim"/>
+
+                <!-- Termometer Dinamis di Kanan -->
+                <rect x="415" y="45" width="22" height="125" rx="11" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="420" y="${164 - thermoHeight}" width="12" height="${thermoHeight}" rx="6" fill="${sColor}"/>
+                <circle cx="426" cy="176" r="17" fill="${sColor}" stroke="#fff" stroke-width="2"/>
+                <text x="426" y="34" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">${tempStr}</text>
+                <text x="426" y="210" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold">Anomali</text>
+                <text x="426" y="220" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold">Suhu</text>
+            `;
+        }
+
+        /* =========================================================================
+           4. TAB 2 - SIMULATOR 2: KLASIFIKASI 8 KASUS NYATA (MITIGASI VS ADAPTASI)
+           ========================================================================= */
+        const clsGameData = [
+            { text: "Pembangunan PLTS (panel surya) di atap gedung sekolah dan perkantoran.", ans: "Mitigasi", exp: "Mengganti listrik batu bara dengan energi bersih mengurangi emisi CO2." },
+            { text: "Membangun tanggul laut dan rumah panggung di kawasan pesisir rawan banjir rob.", ans: "Adaptasi", exp: "Menyesuaikan bangunan agar masyarakat aman menghadapi kenaikan muka air laut." },
+            { text: "Menanam kembali pohon (reboisasi) di lahan kritis dan hutan yang gundul.", ans: "Mitigasi", exp: "Pohon menyerap CO2 dari atmosfer melalui fotosintesis." },
+            { text: "Petani menanam varietas padi unggul yang tahan terhadap kekeringan panjang.", ans: "Adaptasi", exp: "Menyesuaikan jenis tanaman dengan perubahan pola curah hujan." },
+            { text: "Menggunakan transportasi umum listrik (bus/KRL) dibandingkan mobil pribadi.", ans: "Mitigasi", exp: "Menekan emisi gas buang bahan bakar fosil dari sektor transportasi." },
+            { text: "Membuat sumur resapan dan memperluas biopori untuk mencegah banjir saat hujan ekstrem.", ans: "Adaptasi", exp: "Membantu kota menghadapi dampak curah hujan ekstrem akibat perubahan iklim." },
+            { text: "Memilah sampah organik untuk kompos agar tidak membusuk di TPA.", ans: "Mitigasi", exp: "Mengurangi pelepasan gas metana (CH4) dari pembusukan anaerob di TPA." },
+            { text: "Memasang sistem peringatan dini banjir dan gelombang pasang di desa pantai.", ans: "Adaptasi", exp: "Melindungi keselamatan warga dari dampak bencana hidrometeorologi." }
+        ];
+        let clsChoices = new Array(8).fill(null);
+
+        function renderClsGame() {
+            let right = 0, done = 0;
+            document.getElementById('cls-game-grid').innerHTML = clsGameData.map((c, i) => {
+                const picked = clsChoices[i];
+                const isDone = picked !== null;
+                const isOk = picked === c.ans;
+                if (isDone) done++;
+                if (isOk) right++;
+                return `
+                    <div class="case-card ${isDone ? (isOk ? 'ok' : 'bad') : ''}">
+                        <strong style="font-size:0.86rem; color:var(--slate-900);">${i + 1}. ${c.text}</strong>
+                        <div class="cls-btn-row">
+                            ${["Mitigasi", "Adaptasi"].map(opt => {
+                                let cls = 'cls-btn';
+                                if (isDone) {
+                                    if (opt === c.ans) cls += ' picked-ok';
+                                    else if (opt === picked) cls += ' picked-bad';
+                                }
+                                return `<button class="${cls}" onclick="pickCls(${i}, '${opt}')" ${isDone ? 'disabled' : ''}>${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        ${isDone ? `<p style="font-size:0.78rem; font-weight:600; color:${isOk ? '#065f46' : '#b91c1c'}; background:rgba(255,255,255,0.88); padding:0.4rem 0.6rem; border-radius:8px;">${isOk ? '✅ Tepat!' : `❌ Kunci: ${c.ans}.`} ${c.exp}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cls-score-lbl').textContent = `${right} / 8 benar`;
+            document.getElementById('cls-done-lbl').textContent = `(Terjawab: ${done} dari 8)`;
+        }
+        function pickCls(i, val) { clsChoices[i] = val; renderClsGame(); }
+        function resetClsGame() { clsChoices = new Array(8).fill(null); renderClsGame(); }
+
+        /* =========================================================================
+           5. TAB 3 - 5 CONTOH SOAL & PEMBAHASAN (HOTS)
+           ========================================================================= */
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Banjir Rob Pesisir Utara Jawa",
+                q: "Beberapa wilayah pesisir utara Jawa seperti Semarang dan Pekalongan semakin sering mengalami banjir rob meskipun tidak sedang turun hujan. Jelaskan keterkaitan fenomena ini dengan pemanasan global serta sebutkan upaya adaptasi dan mitigasi yang tepat!",
+                identifikasi: "Banjir rob makin sering menggenangi kawasan pesisir Indonesia tanpa disertai hujan.",
+                konsep: "Pemuaian termal air laut & mencairnya es kutub akibat pemanasan global.",
+                langkah: "• Kenaikan suhu Bumi menyebabkan es di kutub mencair dan air laut memuai secara termal.\n• Volume air laut meningkat sehingga muka air laut naik dan masuk ke daratan saat pasang (banjir rob).\n• Adaptasi: membangun tanggul laut, meninggikan rumah, dan menanam mangrove sebagai penahan ombak.\n• Mitigasi: mengurangi emisi CO2 melalui transisi energi terbarukan dan transportasi umum.",
+                kesimpulan: "Banjir rob dipicu kenaikan muka air laut akibat pemanasan global; diatasi dengan kombinasi adaptasi pesisir dan mitigasi emisi."
+            },
+            {
+                num: 2,
+                topic: "Deforestasi & Kebakaran Lahan Gambut",
+                q: "Mengapa pembukaan dan kebakaran hutan di lahan gambut Indonesia memberikan dampak ganda terhadap percepatan pemanasan global?",
+                identifikasi: "Kebakaran dan pembukaan hutan di lahan gambut.",
+                konsep: "Fungsi hutan sebagai penyerap karbon (carbon sink) dan cadangan karbon gambut.",
+                langkah: "• Lahan gambut menyimpan cadangan karbon (CO2 & CH4) dalam jumlah sangat besar di bawah tanah.\n• Saat terbakar, cadangan karbon tersebut dilepaskan langsung ke atmosfer dalam jumlah masif.\n• Selain itu, hilangnya pohon menyebabkan berkurangnya penyerap CO2 alami melalui fotosintesis.",
+                kesimpulan: "Dampak gandanya adalah: (1) melepas karbon tersimpan secara besar-besaran, dan (2) menghilangkan penyerap karbon alami."
+            },
+            {
+                num: 3,
+                topic: "Penipisan Ozon vs Pemanasan Global",
+                q: "Banyak siswa masih mengira penipisan lapisan ozon sama dengan pemanasan global. Jelaskan perbedaan kedua fenomena tersebut dari segi penyebab utama, lokasi di atmosfer, dan dampaknya!",
+                identifikasi: "Miskonsepsi antara penipisan ozon (O3) dan pemanasan global.",
+                konsep: "Peran lapisan ozon (stratosfer) vs efek rumah kaca (troposfer).",
+                langkah: "• Pemanasan Global: terjadi terutama di troposfer, disebabkan penumpukan GRK (CO2, CH4, N2O), dampaknya adalah kenaikan suhu Bumi dan perubahan iklim.\n• Penipisan Ozon: terjadi di stratosfer, disebabkan gas perusak ozon seperti CFC, dampaknya meningkatnya radiasi sinar UV berbahaya yang memicu kanker kulit dan katarak.",
+                kesimpulan: "Keduanya berbeda penyebab dan lokasi, meskipun gas CFC berkontribusi pada kedua masalah tersebut."
+            },
+            {
+                num: 4,
+                topic: "Analisis Grafik CO2 dan Suhu Bumi",
+                q: "Data pengamatan 100 tahun terakhir menunjukkan kurva kadar CO2 naik dari ~300 ppm menjadi >415 ppm seiring dengan naiknya suhu rata-rata Bumi sebesar >1,1°C. Mengapa kedua kurva tersebut berbanding lurus?",
+                identifikasi: "Korelasi positif antara kenaikan kadar CO2 dan suhu rata-rata Bumi.",
+                konsep: "Sifat penyerapan radiasi inframerah oleh gas rumah kaca CO2.",
+                langkah: "• Semakin tinggi kadar CO2 di atmosfer, semakin banyak radiasi panas inframerah dari permukaan Bumi yang diserap dan dipancarkan kembali ke Bumi.\n• Panas yang terperangkap menyebabkan suhu rata-rata global meningkat sejalan dengan kenaikan CO2.",
+                kesimpulan: "Kadar CO2 dan suhu Bumi berbanding lurus karena CO2 memperkuat efek rumah kaca."
+            },
+            {
+                num: 5,
+                topic: "Strategi Sekolah Ramah Iklim",
+                q: "Sebagai pengurus OSIS di SMP, rancanglah 3 program konkret sekolah ramah iklim yang menerapkan prinsip mitigasi pemanasan global sekaligus menghemat biaya operasional sekolah!",
+                identifikasi: "Perancangan program mitigasi iklim di lingkungan sekolah.",
+                konsep: "Efisiensi energi, 3R, dan penghijauan.",
+                langkah: "• Program 1 (Hemat Listrik): kampanye mematikan lampu, kipas, dan AC saat kelas kosong serta memaksimalkan cahaya alami.\n• Program 2 (Bebas Plastik & Kompos): mewajibkan tumbler/kotak makan sendiri dan mengolah daun kering menjadi kompos.\n• Program 3 (Taman Hijau Kelas): menanam pohon peneduh untuk menyerap CO2 dan menurunkan suhu lingkungan sekolah.",
+                kesimpulan: "Efisiensi energi, 3R/komposting, dan penghijauan menekan emisi karbon sekaligus menghemat biaya listrik dan pengelolaan sampah."
+            }
+        ];
+
+        function renderExamples() {
+            document.getElementById('examples-container').innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal HOTS #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">👁️ Tampilkan Pembahasan</button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step"><span class="sol-lbl">Identifikasi Masalah:</span> ${ex.identifikasi}</div>
+                        <div class="sol-step"><span class="sol-lbl">Konsep Kunci:</span> ${ex.konsep}</div>
+                        <div class="sol-step"><span class="sol-lbl">Langkah Analisis:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span><br><span class="final-ans-pill">${ex.kesimpulan}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+        let allExOpen = false;
+        function toggleAllExamples() {
+            allExOpen = !allExOpen;
+            document.getElementById('btn-toggle-all-ex').textContent = allExOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                document.getElementById(`sol-box-${idx}`).classList.toggle('open', allExOpen);
+                document.getElementById(`btn-sol-${idx}`).textContent = allExOpen ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+            });
+        }
+
+        /* =========================================================================
+           6. TAB 4 - LATIHAN SOAL (15 BUTIR PILIHAN GANDA A–D)
+           ========================================================================= */
+        const originalQuizData = [
+            { id: 1, q: "Gas rumah kaca (GRK) yang menyumbang volume terbesar terhadap pemanasan global akibat pembakaran bahan bakar fosil adalah...", opts: ["Oksigen (O2)", "Karbon Dioksida (CO2)", "Nitrogen (N2)", "Argon (Ar)"], ans: 1, exp: "CO2 dilepaskan dalam jumlah sangat besar dari pembakaran batu bara, minyak bumi, dan gas alam." },
+            {
+                id: 2,
+                q: "Perhatikan skema efek rumah kaca berikut! Panah berwarna merah yang memantul kembali ke permukaan Bumi menunjukkan...",
+                svg: `<svg viewBox="0 0 320 96" width="300" height="88">
+                        <circle cx="34" cy="24" r="12" fill="#facc15"/>
+                        <path d="M 10 48 Q 160 22 310 48" fill="none" stroke="#ea580c" stroke-width="8" stroke-opacity="0.45"/>
+                        <rect x="0" y="78" width="320" height="18" fill="#0369a1"/>
+                        <line x1="46" y1="30" x2="115" y2="76" stroke="#fde047" stroke-width="2.5"/>
+                        <path d="M 160 76 L 198 40 L 236 76" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                        <text x="268" y="64" fill="#fca5a5" font-size="8.5" font-weight="bold">Panah merah (?)</text>
+                      </svg>`,
+                opts: ["Radiasi inframerah yang terperangkap atmosfer", "Sinar ultraviolet yang diserap ozon", "Aliran angin darat dan angin laut", "Proses penguapan air laut"], ans: 0, exp: "Gas rumah kaca menyerap lalu memancarkan kembali radiasi panas inframerah ke permukaan Bumi."
+            },
+            { id: 3, q: "Perbedaan utama antara efek rumah kaca alami dan pemanasan global adalah...", opts: ["Efek rumah kaca alami berbahaya, pemanasan global menguntungkan", "Pemanasan global terjadi karena efek rumah kaca yang berlebihan akibat emisi GRK", "Efek rumah kaca hanya terjadi di kutub, pemanasan global di khatulistiwa", "Keduanya tidak berhubungan sama sekali"], ans: 1, exp: "Tanpa efek rumah kaca alami Bumi akan membeku; pemanasan global terjadi saat kadar GRK meningkat berlebih." },
+            { id: 4, q: "Gas rumah kaca yang banyak dihasilkan dari sektor peternakan sapi dan pembusukan sampah organik di TPA adalah...", opts: ["Metana (CH4)", "Ozon (O3)", "Helium (He)", "Oksigen (O2)"], ans: 0, exp: "Metana (CH4) memiliki potensi pemanasan global puluhan kali lebih kuat daripada CO2." },
+            { id: 5, q: "Aktivitas berikut yang termasuk faktor antropogenik (ulah manusia) penyebab pemanasan global adalah...", opts: ["Letusan gunung berapi", "Siklus bintik matahari", "Deforestasi dan pembakaran fosil", "Perubahan orbit Bumi"], ans: 2, exp: "Deforestasi menghilangkan penyerap karbon, sementara pembakaran fosil melepaskan CO2." },
+            {
+                id: 6,
+                q: "Perhatikan grafik kecenderungan suhu & CO2 berikut! Kesimpulan yang tepat dari grafik tersebut adalah...",
+                svg: `<svg viewBox="0 0 320 96" width="300" height="88">
+                        <line x1="36" y1="78" x2="296" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="36" y1="14" x2="36" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+                        <polyline points="42,66 104,60 168,50 232,36 290,20" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+                        <polyline points="42,70 104,65 168,58 232,44 290,28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+                        <text x="168" y="92" text-anchor="middle" fill="#cbd5e1" font-size="8">Tahun 1920 &rarr; 2025 (CO2 oranye, Suhu biru)</text>
+                      </svg>`,
+                opts: ["Kenaikan CO2 tidak memengaruhi suhu Bumi", "Kenaikan kadar CO2 berbanding lurus dengan kenaikan suhu Bumi", "Suhu Bumi selalu turun saat CO2 meningkat", "Grafik menunjukkan pendinginan global"], ans: 1, exp: "Kurva CO2 dan kurva suhu rata-rata Bumi sama-sama meningkat seiring waktu."
+            },
+            { id: 7, q: "Kenaikan muka air laut yang memicu banjir rob di wilayah pesisir Indonesia disebabkan oleh...", opts: ["Penurunan jumlah ikan di laut", "Mencairnya es kutub dan pemuaian termal air laut", "Berkurangnya curah hujan di daratan", "Pembangunan jalan tol"], ans: 1, exp: "Air laut memuai saat suhunya naik ditambah pasokan air dari es kutub yang mencair." },
+            { id: 8, q: "Peristiwa memutihnya terumbu karang di laut Indonesia (coral bleaching) terjadi akibat...", opts: ["Air laut yang terlalu dingin", "Kenaikan suhu air laut akibat pemanasan global", "Banyaknya ikan karang", "Terlalu banyak tanaman mangrove"], ans: 1, exp: "Suhu laut tinggi membuat karang stres dan melepaskan alga simbiotik (zooxanthellae)." },
+            { id: 9, q: "Tindakan berikut yang termasuk upaya MITIGASI pemanasan global adalah...", opts: ["Membangun tanggul laut di pesisir", "Mengganti PLTU batu bara dengan PLTS panel surya", "Menanam padi varietas tahan kekeringan", "Meninggikan lantai rumah panggung"], ans: 1, exp: "Mitigasi berfokus pada pengurangan emisi GRK dari sumbernya." },
+            { id: 10, q: "Pembangunan rumah panggung dan tanggul laut di pesisir rawan banjir rob merupakan contoh tindakan...", opts: ["Mitigasi", "Adaptasi", "Deforestasi", "Emisi"], ans: 1, exp: "Adaptasi adalah penyesuaian diri terhadap dampak perubahan iklim yang sudah terjadi." },
+            { id: 11, q: "Kesepakatan internasional tahun 2015 yang menargetkan pembatasan kenaikan suhu global di bawah 2°C (diupayakan 1,5°C) adalah...", opts: ["Protokol Montreal", "Persetujuan Paris (Paris Agreement)", "Konvensi Jenewa", "Deklarasi Bangkok"], ans: 1, exp: "Paris Agreement 2015 menjadi komitmen global utama menahan laju pemanasan global." },
+            { id: 12, q: "Gas yang selain memicu efek rumah kaca sangat kuat juga menyebabkan penipisan lapisan ozon di stratosfer adalah...", opts: ["CFC (Klorofluorokarbon)", "Oksigen (O2)", "Uap air (H2O)", "Nitrogen (N2)"], ans: 0, exp: "CFC merusak ozon (O3) di stratosfer sekaligus memerangkap panas." },
+            { id: 13, q: "Peran utama hutan dan tanaman hijau dalam mengatasi pemanasan global adalah...", opts: ["Melepaskan karbon dioksida dalam jumlah besar", "Menyerap gas CO2 melalui proses fotosintesis", "Menghasilkan gas metana di udara", "Menaikkan suhu lingkungan sekitar"], ans: 1, exp: "Fotosintesis mengubah CO2 menjadi oksigen dan biomassa (carbon sink)." },
+            { id: 14, q: "Langkah sederhana di rumah yang efektif mengurangi jejak karbon adalah...", opts: ["Membiarkan lampu dan AC menyala saat ruangan kosong", "Mematikan perangkat listrik yang tidak digunakan dan memakai lampu LED", "Membakar sampah plastik di halaman belakang", "Sering menggunakan plastik sekali pakai"], ans: 1, exp: "Menghemat listrik mengurangi beban pembangkit berbahan bakar fosil." },
+            { id: 15, q: "Mengapa perubahan iklim ekstrem seperti El Niño yang berkepanjangan dapat mengancam ketahanan pangan Indonesia?", opts: ["Menyebabkan kekeringan panjang yang memicu gagal panen", "Membuat tanah menjadi sangat subur setiap saat", "Meningkatkan produksi air bersih di sungai", "Menghilangkan seluruh hama tanaman"], ans: 0, exp: "El Niño kuat mengurangi curah hujan sehingga lahan pertanian mengalami kekeringan." }
+        ];
+
+        let quizData = JSON.parse(JSON.stringify(originalQuizData));
+        let userChoices = new Array(15).fill(null);
+        let quizGraded = false;
+
+        function shuffleQuiz() {
+            const cloned = JSON.parse(JSON.stringify(originalQuizData));
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            resetQuiz(true);
+        }
+
+        function renderJumpBar() {
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) { if (userChoices[idx] !== null) cls += ' answered'; }
+                else { cls += userChoices[idx] === q.ans ? ' ok' : ' bad'; }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('q-jump-bar').innerHTML = `
+                <div class="q-dots-wrap"><span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:0.25rem;">Nomor:</span>${dots}</div>
+                <button class="btn-shuffle" onclick="shuffleQuiz()">🔀 Acak Urutan Soal</button>
+            `;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-list-container').innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label"><span>${qIdx + 1}</span> Soal Nomor ${qIdx + 1}</div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size:0.74rem; font-weight:700; color:#059669;">✓ Terjawab</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        ${item.svg ? `<div class="quiz-svg-wrap">${item.svg}</div>` : ''}
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn', badge = '';
+                                if (!quizGraded) { if (chosen === oIdx) cls += ' selected'; }
+                                else {
+                                    if (oIdx === item.ans) { cls += ' correct'; badge = '✅ Kunci'; }
+                                    else if (chosen === oIdx) { cls += ' wrong'; badge = '❌ Salah'; }
+                                }
+                                return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                    <span class="opt-left"><span class="opt-letter">${letters[oIdx]}</span><span>${optStr}</span></span>
+                                    ${badge ? `<span style="font-size:0.78rem; font-weight:800;">${badge}</span>` : ''}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        ${quizGraded ? `<div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                            <strong>${chosen === item.ans ? '🎉 Benar!' : (chosen === null ? `⚠️ Kosong • Kunci: ${letters[item.ans]}` : `💡 Kunci: ${letters[item.ans]} • Pembahasan:`)}</strong> ${item.exp}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('quiz-progress-lbl').textContent = `${userChoices.filter(x => x !== null).length} / 15`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) { if (!quizGraded) { userChoices[qIdx] = oIdx; renderQuiz(); } }
+
+        function attemptGradeQuiz() {
+            const nama = document.getElementById('siswa-nama').value.trim();
+            if (!nama) {
+                openModal("Lengkapi Identitas", "Mohon isi Nama Lengkap Siswa terlebih dahulu sebelum menilai hasil evaluasi.", null);
+                document.getElementById('siswa-nama').focus();
+                return;
+            }
+            const unanswered = userChoices.filter(x => x === null).length;
+            if (unanswered > 0) {
+                openModal("Masih Ada Soal Kosong", `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda tetap ingin menilai sekarang?`, confirmGradeQuiz, "Ya, Nilai Sekarang");
+                return;
+            }
+            confirmGradeQuiz();
+        }
+
+        function confirmGradeQuiz() {
+            quizGraded = true;
+            let right = 0, blank = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === null) blank++;
+                else if (userChoices[idx] === item.ans) right++;
+            });
+            const wrong = 15 - right - blank;
+            const score = Math.round((right / 15) * 100);
+            const nama = document.getElementById('siswa-nama').value.trim();
+            const kelas = document.getElementById('siswa-kelas').value || '-';
+            const absen = document.getElementById('siswa-absen').value.trim() || '-';
+
+            let pred = '🧭 Predikat: Perlu Bimbingan';
+            if (score >= 85) pred = '🏆 Predikat: Sangat Baik';
+            else if (score >= 70) pred = '🌟 Predikat: Baik';
+            else if (score >= 55) pred = '📘 Predikat: Cukup';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-predikat').textContent = pred;
+            document.getElementById('result-student').textContent = `Nama: ${nama} | Kelas: ${kelas} | No. Absen: ${absen}`;
+            document.getElementById('result-stats').textContent = `✅ Benar: ${right}  •  ❌ Salah: ${wrong}  •  ⚠️ Kosong: ${blank}`;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function attemptResetQuiz() {
+            openModal("Konfirmasi Reset Kuis", "Apakah Anda yakin ingin menghapus seluruh jawaban dan mengulang latihan soal dari awal?", () => resetQuiz(false), "Ya, Reset Kuis");
+        }
+
+        function resetQuiz(keepShuffled) {
+            if (!keepShuffled) quizData = JSON.parse(JSON.stringify(originalQuizData));
+            userChoices = new Array(15).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccordion();
+            updateClimateSim();
+            renderClsGame();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
